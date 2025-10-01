@@ -1,0 +1,61 @@
+{
+  "name": "narpat-bishnoi/laravel-user-discounts",
+  "description": "Deterministic, idempotent user-level discounts for Laravel.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": ["laravel", "discounts", "ecommerce", "pricing", "coupons", "package"],
+  "homepage": "https://github.com/narpat-bishnoi/laravel-user-discounts",
+  "support": {
+    "issues": "https://github.com/narpat-bishnoi/laravel-user-discounts/issues",
+    "source": "https://github.com/narpat-bishnoi/laravel-user-discounts"
+  },
+  "authors": [
+    {
+      "name": "Narpat Bishnoi",
+      "email": "me@narpatbishnoi.com",
+      "homepage": "https://narpatbishnoi.com"
+    }
+  ],
+
+  "require": {
+    "php": "^8.1",
+    "ext-json": "*",
+    "illuminate/support": "^10.0|^11.0",
+    "illuminate/database": "^10.0|^11.0",
+    "illuminate/events": "^10.0|^11.0"
+  },
+  "require-dev": {
+    "orchestra/testbench": "^8.0|^9.0",
+    "pestphp/pest": "^2.0",
+    "pestphp/pest-plugin-laravel": "^2.0"
+  },
+
+  "autoload": {
+    "psr-4": {
+      "NarpatBishnoi\\UserDiscounts\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "NarpatBishnoi\\UserDiscounts\\Tests\\": "tests/"
+    }
+  },
+
+  "extra": {
+    "laravel": {
+      "providers": [
+        "NarpatBishnoi\\UserDiscounts\\DiscountsServiceProvider"
+      ]
+    }
+  },
+
+  "scripts": {
+    "test": "vendor/bin/pest",
+    "post-autoload-dump": [
+      "@php -r \"file_exists('bootstrap/app.php') || @mkdir('bootstrap');\""
+    ]
+  },
+
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}
